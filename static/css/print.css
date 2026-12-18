@@ -1,0 +1,14 @@
+@font-face { font-family: Vazirmatn; src: url("../fonts/Vazirmatn.woff2"); font-weight: 100 900; }
+@page { size: A4; margin: 14mm; }
+body { font: 12px/1.6 Vazirmatn, sans-serif; background: #fff; color: #111; }
+table { width: 100%; border-collapse: collapse; }
+thead { display: table-header-group; }
+.page > thead th { text-align: start; border-bottom: 2px solid #0b63e5; }
+.logo { display: block; height: 34px; }
+.page > thead span { font-weight: 400; }
+.page > tbody > tr > td { padding: 0; }
+.data { table-layout: fixed; }
+.data th, .data td { border: 1px solid #ccc; padding: 3px 4px; overflow-wrap: anywhere; text-align: start; font-size: 10px; }
+.data tr { break-inside: avoid; }
+.chart { break-inside: avoid; } #chart { width: 170mm !important; height: 85mm !important; }
+@media print { .tools { display: none; } }

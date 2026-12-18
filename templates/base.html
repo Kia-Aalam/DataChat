@@ -1,0 +1,50 @@
+{% load i18n static %}{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as BIDI %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataChat</title>
+<link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/icon-32.png' %}">
+<link rel="icon" type="image/png" sizes="512x512" href="{% static 'img/icon-512.png' %}">
+<link rel="apple-touch-icon" href="{% static 'img/icon-180.png' %}">
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="{% if not user.is_authenticated %}guest{% endif %}">
+<header class="topbar">
+  <a class="brand" href="{% url 'dashboard' %}"><picture><source media="(max-width: 900px)" srcset="{% static 'img/icon-180.png' %}"><img src="{% static 'img/logo.png' %}" alt="DataChat"></picture></a>
+  {% if user.is_authenticated %}
+  <button class="icon" id="menu" aria-label="{% trans 'Menu' %}">☰</button>
+  <input id="search" type="search" placeholder="{% trans 'Search datasets' %}">
+  {% endif %}
+  <span class="spacer"></span>
+  <form method="post" action="{% url 'set_language' %}" class="lang">
+    {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button name="language" value="en" {% if LANGUAGE_CODE == 'en' %}class="on"{% endif %}>EN</button>
+    <button name="language" value="fa" {% if LANGUAGE_CODE == 'fa' %}class="on"{% endif %}>فا</button>
+  </form>
+  {% if user.is_authenticated %}<span class="avatar" title="{{ user.username }}">{{ user.username|first|upper }}</span>{% endif %}
+</header>
+{% if user.is_authenticated %}
+<aside class="sidebar" id="sidebar">
+  <nav>
+    <h6>{% trans 'Workspace' %}</h6>
+    <a href="{% url 'dashboard' %}" {% if request.path == '/' %}class="on"{% endif %}>▦ {% trans 'Overview' %}</a>
+    <a href="{% url 'dashboard' %}#upload">⇪ {% trans 'Upload CSV' %}</a>
+    <a href="{% url 'dashboard' %}#datasets">☰ {% trans 'My datasets' %}</a>
+    <h6>{% trans 'Ask your data' %}</h6>
+    {% for d in sidebar_datasets %}
+      <a class="sub{% if request.path|slice:'10:46' == d.id|stringformat:'s' %} on{% endif %}" href="{% url 'dataset' d.id %}" dir="auto">{{ d.name }}</a>
+    {% empty %}<span class="muted pad">{% trans 'Upload a file to start' %}</span>{% endfor %}
+    <h6>{% trans 'Account' %}</h6>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>⎋ {% trans 'Log out' %}</button></form>
+  </nav>
+  <footer>
+    <small>{% trans 'Built by' %}</small><strong dir="ltr">Kia Aalam</strong>
+    <a href="https://github.com/Kia-Aalam" target="_blank" rel="noopener" dir="ltr">github.com/Kia-Aalam</a>
+  </footer>
+</aside>
+{% endif %}
+<main>{% block content %}{% endblock %}</main>
+{{ js_text|json_script:"i18n" }}
+<script src="{% static 'vendor/chart.umd.min.js' %}"></script>
+<script src="{% static 'js/app.js' %}"></script>
+</body></html>

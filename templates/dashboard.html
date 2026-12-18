@@ -1,0 +1,50 @@
+{% extends "base.html" %}{% load i18n static %}
+{% block content %}
+<div class="head"><h1>{% trans 'Overview' %}</h1><p>{% now "Y-m-d" %}</p></div>
+<section class="card hero">
+  <div>
+    <h2>{% trans 'Your data is ready to talk' %}</h2>
+    <p>{% trans 'Upload a CSV, ask a question in English or Persian, and get a table and a chart. No SQL needed.' %}</p>
+    <a class="btn" href="#upload">{% trans 'Upload a file' %}</a>
+  </div>
+  <img src="{% static 'hero.svg' %}" alt="">
+</section>
+<section class="kpis">
+  <div class="card k1"><span>{% trans 'Datasets' %}</span><b><bdi dir="ltr">{{ datasets|length }} / 5</bdi></b></div>
+  <div class="card k2"><span>{% trans 'Rows stored' %}</span><b>{{ total_rows }}</b></div>
+  <div class="card k3"><span>{% trans 'Questions asked' %}</span><b>{{ total_questions }}</b></div>
+  <div class="card k4"><span>{% trans 'Success rate' %}</span><b>{{ success_rate }}%</b></div>
+</section>
+<div class="two">
+  <section class="card" id="upload">
+    <h3>{% trans 'Upload CSV' %}</h3>
+    <form id="upload-form">{% csrf_token %}
+      <label>{% trans 'Name (optional)' %}<input name="name" maxlength="100" dir="auto"></label>
+      <label>{% trans 'CSV file' %}<input type="file" name="file" accept=".csv" required></label>
+      <p class="muted">{% trans 'Up to 5 MB, 50,000 rows and 30 columns. Only column names, types and up to 3 sample values per column are sent to the language model.' %}</p>
+      <button class="btn">{% trans 'Upload' %}</button>
+      <p class="status" role="status"></p>
+    </form>
+  </section>
+  <section class="card">
+    <h3>{% trans 'Questions in the last 14 days' %}</h3>
+    <div class="chart"><canvas id="activity"></canvas></div>
+    {{ activity|json_script:"activity-data" }}
+  </section>
+</div>
+<section class="card" id="datasets">
+  <h3>{% trans 'My datasets' %}</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>{% trans 'Name' %}</th><th>{% trans 'Rows' %}</th><th>{% trans 'Columns' %}</th><th></th></tr></thead>
+    <tbody>
+    {% for d in datasets %}
+      <tr data-name="{{ d.name|lower }}">
+        <td dir="auto"><a href="{% url 'dataset' d.id %}">{{ d.name }}</a></td>
+        <td>{{ d.row_count }}</td><td>{{ d.column_count }}</td>
+        <td><button class="link danger" data-delete="{{ d.id }}">{% trans 'Delete' %}</button></td>
+      </tr>
+    {% empty %}<tr><td colspan="4" class="muted">{% trans 'No datasets yet. Upload your first CSV above.' %}</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% endblock %}

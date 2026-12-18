@@ -1,0 +1,231 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Working on it…"
+msgstr "در حال پردازش…"
+
+msgid "Uploading…"
+msgstr "در حال بارگذاری…"
+
+msgid "Could not reach the server. Try again."
+msgstr "ارتباط با سرور برقرار نشد. دوباره تلاش کنید."
+
+msgid "Delete this dataset and its history?"
+msgstr "این دیتاست و تاریخچه‌اش حذف شود؟"
+
+msgid "Yes, delete"
+msgstr "بله، حذف شود"
+
+msgid "rows"
+msgstr "سطر"
+
+msgid "columns"
+msgstr "ستون"
+
+msgid "Only the first 500 rows are shown."
+msgstr "فقط ۵۰۰ سطر اول نمایش داده شده است."
+
+msgid "The query ran but returned no rows."
+msgstr "کوئری اجرا شد ولی سطری برنگرداند."
+
+msgid "This data can’t answer that question."
+msgstr "این داده پاسخ این سؤال را ندارد."
+
+msgid "Too many questions. Wait a bit and try again."
+msgstr "تعداد سؤال‌ها زیاد است. کمی صبر کنید."
+
+msgid "No questions yet."
+msgstr "هنوز سؤالی نپرسیده‌اید."
+
+msgid "How many rows are there?"
+msgstr "چند سطر داریم؟"
+
+#, python-format
+msgid "What is the total %(num)s for each %(cat)s?"
+msgstr "مجموع %(num)s برای هر %(cat)s چقدر است؟"
+
+#, python-format
+msgid "Show the total %(num)s by %(date)s"
+msgstr "مجموع %(num)s را بر اساس %(date)s نشان بده"
+
+#, python-format
+msgid "What is the average %(num)s?"
+msgstr "میانگین %(num)s چقدر است؟"
+
+#, python-format
+msgid "How many rows are there for each %(cat)s?"
+msgstr "برای هر %(cat)s چند سطر داریم؟"
+
+msgid "Show the first 10 rows"
+msgstr "۱۰ سطر اول را نشان بده"
+
+msgid "The file encoding is not supported. Save it as UTF-8."
+msgstr "رمزگذاری فایل پشتیبانی نمی‌شود. آن را با UTF-8 ذخیره کنید."
+
+msgid "Only .csv files are accepted."
+msgstr "فقط فایل csv پذیرفته می‌شود."
+
+msgid "The file is larger than 5 MB."
+msgstr "حجم فایل بیشتر از ۵ مگابایت است."
+
+msgid "This is not a valid CSV file."
+msgstr "این فایل CSV معتبر نیست."
+
+msgid "The file has more than 30 columns."
+msgstr "فایل بیش از ۳۰ ستون دارد."
+
+msgid "The file has more than 50,000 rows."
+msgstr "فایل بیش از ۵۰٬۰۰۰ سطر دارد."
+
+msgid "The file has no data rows."
+msgstr "فایل سطر داده ندارد."
+
+msgid "Choose a CSV file."
+msgstr "یک فایل CSV انتخاب کنید."
+
+msgid "You can keep up to 5 datasets. Delete one first."
+msgstr "حداکثر ۵ دیتاست مجاز است. ابتدا یکی را حذف کنید."
+
+msgid "Write a question of up to 500 characters."
+msgstr "سؤالی با حداکثر ۵۰۰ نویسه بنویسید."
+
+msgid "The language model is not reachable. Check that it is running."
+msgstr "مدل زبانی در دسترس نیست. مطمئن شوید در حال اجراست."
+
+msgid "I couldn’t build a working query. Try rephrasing the question."
+msgstr "کوئری درستی ساخته نشد. سؤال را به شکل دیگری بپرسید."
+
+msgid "Menu"
+msgstr "منو"
+
+msgid "Search datasets"
+msgstr "جستجوی دیتاست‌ها"
+
+msgid "Workspace"
+msgstr "فضای کار"
+
+msgid "Overview"
+msgstr "نمای کلی"
+
+msgid "Upload CSV"
+msgstr "بارگذاری CSV"
+
+msgid "My datasets"
+msgstr "دیتاست‌های من"
+
+msgid "Ask your data"
+msgstr "پرسش از داده"
+
+msgid "Upload a file to start"
+msgstr "برای شروع فایلی بارگذاری کنید"
+
+msgid "Account"
+msgstr "حساب"
+
+msgid "Log out"
+msgstr "خروج"
+
+msgid "Built by"
+msgstr "ساخته‌شده توسط"
+
+msgid "Create your account"
+msgstr "ساخت حساب کاربری"
+
+msgid "Log in"
+msgstr "ورود"
+
+msgid "Ask questions about your CSV files in plain language."
+msgstr "از فایل‌های CSV خود به زبان ساده سؤال بپرسید."
+
+msgid "Sign up"
+msgstr "ثبت‌نام"
+
+msgid "I already have an account"
+msgstr "حساب دارم"
+
+msgid "Create an account"
+msgstr "ساخت حساب"
+
+msgid "Your data is ready to talk"
+msgstr "داده‌هایتان آماده‌ی پاسخ‌دادن‌اند"
+
+msgid "Upload a CSV, ask a question in English or Persian, and get a table and a chart. No SQL needed."
+msgstr "یک فایل CSV بارگذاری کنید، به فارسی یا انگلیسی بپرسید و جدول و نمودار بگیرید. بدون نیاز به SQL."
+
+msgid "Upload a file"
+msgstr "بارگذاری فایل"
+
+msgid "Datasets"
+msgstr "دیتاست‌ها"
+
+msgid "Rows stored"
+msgstr "سطرهای ذخیره‌شده"
+
+msgid "Questions asked"
+msgstr "سؤال‌های پرسیده‌شده"
+
+msgid "Success rate"
+msgstr "نرخ موفقیت"
+
+msgid "Name (optional)"
+msgstr "نام (اختیاری)"
+
+msgid "CSV file"
+msgstr "فایل CSV"
+
+msgid "Up to 5 MB, 50,000 rows and 30 columns. Only column names, types and up to 3 sample values per column are sent to the language model."
+msgstr "حداکثر ۵ مگابایت، ۵۰٬۰۰۰ سطر و ۳۰ ستون. فقط نام و نوع ستون‌ها و حداکثر ۳ مقدار نمونه از هر ستون به مدل زبانی فرستاده می‌شود."
+
+msgid "Upload"
+msgstr "بارگذاری"
+
+msgid "Questions in the last 14 days"
+msgstr "سؤال‌های ۱۴ روز اخیر"
+
+msgid "Name"
+msgstr "نام"
+
+msgid "Rows"
+msgstr "سطرها"
+
+msgid "Columns"
+msgstr "ستون‌ها"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "No datasets yet. Upload your first CSV above."
+msgstr "هنوز دیتاستی ندارید. اولین فایل را بالا بارگذاری کنید."
+
+msgid "Ask a question"
+msgstr "سؤال بپرسید"
+
+msgid "For example: total sales for each city"
+msgstr "مثلاً: مجموع فروش هر شهر"
+
+msgid "Ask"
+msgstr "بپرس"
+
+msgid "Download CSV"
+msgstr "دانلود CSV"
+
+msgid "Download PDF"
+msgstr "دانلود PDF"
+
+msgid "History"
+msgstr "تاریخچه"
+
+msgid "Show more"
+msgstr "بیشتر"
+
+msgid "Data preview"
+msgstr "پیش‌نمایش داده"
+
+msgid "Print"
+msgstr "چاپ"
+
+msgid "Choose “Save as PDF” in the print dialog."
+msgstr "در پنجره‌ی چاپ گزینه‌ی «Save as PDF» را انتخاب کنید."
+
+msgid "Generated by DataChat"
+msgstr "تهیه‌شده توسط سایت DataChat"

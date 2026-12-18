@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="head"><h1 dir="auto">{{ dataset.name }}</h1><p>{{ dataset.row_count }} {% trans 'rows' %} / {{ dataset.column_count }} {% trans 'columns' %}</p></div>
+<section class="card">
+  <h3>{% trans 'Ask a question' %}</h3>
+  <form id="ask" data-id="{{ dataset.id }}">{% csrf_token %}
+    <textarea name="text" maxlength="500" rows="3" dir="auto" required placeholder="{% trans 'For example: total sales for each city' %}"></textarea>
+    <div class="chips">{% for s in samples %}<button type="button" class="chip" dir="auto">{{ s }}</button>{% endfor %}</div>
+    <button class="btn">{% trans 'Ask' %}</button>
+    <p class="status" role="status"></p>
+  </form>
+</section>
+<section class="card" id="answer" hidden>
+  <h3 id="q-text" dir="auto"></h3>
+  <p id="q-note" class="muted"></p>
+  <div id="big" class="big" dir="auto"></div>
+  <div class="chart" id="chart-box"><canvas id="chart"></canvas></div>
+  <div class="scroll" id="table"></div>
+  <details id="sql-box"><summary>SQL</summary><pre dir="ltr" id="sql"></pre></details>
+  <p id="downloads"><a class="btn ghost" id="csv">{% trans 'Download CSV' %}</a>
+    <a class="btn ghost" id="pdf" target="_blank">{% trans 'Download PDF' %}</a></p>
+</section>
+<section class="card">
+  <h3>{% trans 'History' %}</h3>
+  <ul id="history"></ul>
+  <button class="link" id="more" hidden>{% trans 'Show more' %}</button>
+</section>
+<section class="card">
+  <h3>{% trans 'Data preview' %}</h3>
+  <div class="scroll"><table>
+    <thead><tr>{% for c in columns %}<th dir="auto">{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in rows %}<tr>{% for v in row %}<td dir="auto">{{ v|default_if_none:"" }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}

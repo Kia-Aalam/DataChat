@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n static %}
+{% block content %}
+<section class="card auth">
+  <img class="auth-logo" src="{% static 'img/logo.png' %}" alt="DataChat">
+  <h1>{% if registering %}{% trans 'Create your account' %}{% else %}{% trans 'Log in' %}{% endif %}</h1>
+  <p class="muted">{% trans 'Ask questions about your CSV files in plain language.' %}</p>
+  <form method="post">{% csrf_token %}{{ form.as_p }}
+    <button class="btn">{% if registering %}{% trans 'Sign up' %}{% else %}{% trans 'Log in' %}{% endif %}</button>
+  </form>
+  <p>{% if registering %}<a href="{% url 'login' %}">{% trans 'I already have an account' %}</a>
+     {% else %}<a href="{% url 'register' %}">{% trans 'Create an account' %}</a>{% endif %}</p>
+  <p class="muted" dir="ltr">Kia Aalam · <a href="https://github.com/Kia-Aalam">github.com/Kia-Aalam</a></p>
+</section>
+{% endblock %}
