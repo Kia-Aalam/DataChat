@@ -12,7 +12,6 @@
 <header class="topbar">
   <a class="brand" href="{% url 'dashboard' %}"><picture><source media="(max-width: 900px)" srcset="{% static 'img/icon-180.png' %}"><img src="{% static 'img/logo.png' %}" alt="DataChat"></picture></a>
   {% if user.is_authenticated %}
-  <button class="icon" id="menu" aria-label="{% trans 'Menu' %}">☰</button>
   <input id="search" type="search" placeholder="{% trans 'Search datasets' %}">
   {% endif %}
   <span class="spacer"></span>
@@ -21,21 +20,28 @@
     <button name="language" value="en" {% if LANGUAGE_CODE == 'en' %}class="on"{% endif %}>EN</button>
     <button name="language" value="fa" {% if LANGUAGE_CODE == 'fa' %}class="on"{% endif %}>فا</button>
   </form>
-  {% if user.is_authenticated %}<span class="avatar" title="{{ user.username }}">{{ user.username|first|upper }}</span>{% endif %}
+  {% if user.is_authenticated %}
+  <details class="profile-menu">
+    <summary class="avatar" title="{{ user.username }}" aria-label="{% trans 'Account menu' %}">{{ user.username|first|upper }}</summary>
+    <div class="profile-dropdown">
+      <div class="profile-identity"><strong>{{ user.username }}</strong><small>{% trans 'Signed in' %}</small></div>
+      <a href="{% url 'password_change' %}">{% trans 'Change password' %}</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">{% trans 'Log out' %}</button></form>
+    </div>
+  </details>
+  {% endif %}
 </header>
 {% if user.is_authenticated %}
 <aside class="sidebar" id="sidebar">
   <nav>
     <h6>{% trans 'Workspace' %}</h6>
-    <a href="{% url 'dashboard' %}" {% if request.path == '/' %}class="on"{% endif %}>▦ {% trans 'Overview' %}</a>
-    <a href="{% url 'dashboard' %}#upload">⇪ {% trans 'Upload CSV' %}</a>
-    <a href="{% url 'dashboard' %}#datasets">☰ {% trans 'My datasets' %}</a>
+    <a class="nav-link{% if request.path == '/' and not request.GET.section %} on{% endif %}" href="{% url 'dashboard' %}" data-section="overview"><span class="nav-icon">▦</span>{% trans 'Overview' %}</a>
+    <a class="nav-link" href="{% url 'dashboard' %}#upload" data-section="upload"><span class="nav-icon">⇧</span>{% trans 'Upload CSV' %}</a>
+    <a class="nav-link" href="{% url 'dashboard' %}#datasets" data-section="datasets"><span class="nav-icon">▤</span>{% trans 'My datasets' %}</a>
     <h6>{% trans 'Ask your data' %}</h6>
     {% for d in sidebar_datasets %}
-      <a class="sub{% if request.path|slice:'10:46' == d.id|stringformat:'s' %} on{% endif %}" href="{% url 'dataset' d.id %}" dir="auto">{{ d.name }}</a>
+      <a class="nav-link sub{% if request.resolver_match.url_name == 'dataset' and request.resolver_match.kwargs.pk == d.id %} on{% endif %}" href="{% url 'dataset' d.id %}" dir="auto"><span class="nav-icon">◦</span>{{ d.name }}</a>
     {% empty %}<span class="muted pad">{% trans 'Upload a file to start' %}</span>{% endfor %}
-    <h6>{% trans 'Account' %}</h6>
-    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>⎋ {% trans 'Log out' %}</button></form>
   </nav>
   <footer>
     <small>{% trans 'Built by' %}</small><strong dir="ltr">Kia Aalam</strong>

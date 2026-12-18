@@ -41,7 +41,46 @@ function draw(id, type, labels, values, label) {
   });
 }
 
-$("#menu")?.addEventListener("click", () => document.body.classList.toggle("menu-toggled"));
+const csvInput = $("#csv-file");
+const updateFileName = () => {
+  const name = csvInput?.files?.[0]?.name;
+  if (name) $("#file-name").textContent = name;
+};
+csvInput?.addEventListener("change", updateFileName);
+const dropzone = document.querySelector(".file-dropzone");
+dropzone?.addEventListener("dragover", (event) => {
+  event.preventDefault(); dropzone.classList.add("dragging");
+});
+dropzone?.addEventListener("dragleave", () => dropzone.classList.remove("dragging"));
+dropzone?.addEventListener("drop", (event) => {
+  event.preventDefault(); dropzone.classList.remove("dragging");
+  if (event.dataTransfer?.files?.length && csvInput) {
+    csvInput.files = event.dataTransfer.files;
+    updateFileName();
+  }
+});
+
+const sectionLinks = [...document.querySelectorAll(".sidebar [data-section]")];
+const syncSectionLink = () => {
+  const active = location.pathname === "/" ? (location.hash.slice(1) || "overview") : "";
+  sectionLinks.forEach((link) => link.classList.toggle("on", active === link.dataset.section));
+};
+sectionLinks.forEach((link) => link.addEventListener("click", () => {
+  sectionLinks.forEach((item) => item.classList.remove("on"));
+  link.classList.add("on");
+}));
+window.addEventListener("hashchange", syncSectionLink);
+syncSectionLink();
+
+document.querySelectorAll(".profile-menu").forEach((menu) => {
+  document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target)) menu.removeAttribute("open");
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") menu.removeAttribute("open");
+  });
+});
+
 $("#search")?.addEventListener("input", (e) => {
   const q = e.target.value.trim().toLowerCase();
   document.querySelectorAll("tr[data-name], .sidebar a.sub").forEach((n) => {

@@ -82,3 +82,24 @@ def test_language(client):
     assert 'lang="en"' in client.get("/login/", HTTP_ACCEPT_LANGUAGE="fa").content.decode()
     client.post("/i18n/setlang/", {"language": "fa", "next": "/login/"})
     assert 'lang="fa" dir="rtl"' in client.get("/login/").content.decode()
+
+
+def test_account_password_change_and_logout(client, alice):
+    alice.set_password("Old-password-123!")
+    alice.save()
+    client.force_login(alice)
+    page = client.get("/account/password/")
+    assert page.status_code == 200
+    assert b"old_password" in page.content
+    response = client.post("/account/password/", {
+        "old_password": "Old-password-123!",
+        "new_password1": "New-password-456!",
+        "new_password2": "New-password-456!",
+    })
+    assert response.status_code == 302
+    alice.refresh_from_db()
+    assert alice.check_password("New-password-456!")
+    assert client.get("/account/password/done/").status_code == 200
+    response = client.post("/logout/")
+    assert response.status_code == 302
+    assert "_auth_user_id" not in client.session

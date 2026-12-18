@@ -20,7 +20,14 @@
     <h3>{% trans 'Upload CSV' %}</h3>
     <form id="upload-form">{% csrf_token %}
       <label>{% trans 'Name (optional)' %}<input name="name" maxlength="100" dir="auto"></label>
-      <label>{% trans 'CSV file' %}<input type="file" name="file" accept=".csv" required></label>
+      <label class="file-field-label">{% trans 'CSV file' %}
+        <span class="file-dropzone">
+          <input id="csv-file" class="file-input" type="file" name="file" accept=".csv" required>
+          <span class="file-symbol" aria-hidden="true">⇧</span>
+          <span class="file-copy"><strong>{% trans 'Choose a CSV file' %}</strong><small id="file-name">{% trans 'Click to browse or drop your file here' %}</small></span>
+          <span class="file-browse">{% trans 'Browse' %}</span>
+        </span>
+      </label>
       <p class="muted">{% trans 'Up to 5 MB, 50,000 rows and 30 columns. Only column names, types and up to 3 sample values per column are sent to the language model.' %}</p>
       <button class="btn">{% trans 'Upload' %}</button>
       <p class="status" role="status"></p>

@@ -64,3 +64,81 @@ pre { background: var(--bg); padding: 12px; border-radius: 6px; white-space: pre
 
 .brand img { display: block; height: 34px; }
 .auth-logo { display: block; width: 240px; max-width: 100%; margin: 0 auto 16px; }
+
+/* Persistent workspace navigation and refreshed DataChat controls */
+:root { --accent: #1268e8; --accent-dark: #084bb5; --accent-soft: #eaf3ff; --side: 252px; --top: 72px; }
+.topbar { gap: 18px; padding-inline: 22px; }
+.brand { min-width: 190px; display: flex; align-items: center; }
+.brand img { display: block; width: 190px; height: auto; max-height: 48px; object-fit: contain; }
+.sidebar { display: flex !important; width: var(--side); }
+main { margin-inline-start: var(--side); }
+nav { padding: 10px 13px 18px; }
+nav h6 { margin: 22px 10px 8px; letter-spacing: .04em; text-transform: uppercase; }
+nav a.nav-link { display: flex; align-items: center; gap: 11px; min-height: 42px; margin-block: 3px; padding: 8px 11px; border: 1px solid transparent; border-radius: 9px; color: #536477; font-weight: 550; transition: background .18s ease, color .18s ease, border-color .18s ease; }
+nav a.nav-link:hover { background: #f1f6fd; color: var(--accent-dark); }
+nav a.nav-link.on { color: #0756c7; background: #e8f1ff; border-color: #d3e4ff; font-weight: 750; box-shadow: inset 3px 0 0 var(--accent); }
+html[dir="rtl"] nav a.nav-link.on { box-shadow: inset -3px 0 0 var(--accent); }
+nav a.nav-link.sub { padding-inline-start: 13px; font-size: 13px; min-height: 36px; }
+.nav-icon { display: inline-grid; place-items: center; width: 23px; min-width: 23px; height: 23px; border-radius: 7px; color: #71839a; background: #f0f3f7; font-size: 15px; }
+nav a.nav-link.on .nav-icon { color: #fff; background: var(--accent); }
+nav .muted.pad { display: block; padding: 8px 10px; }
+.profile-menu { position: relative; flex: 0 0 auto; }
+.profile-menu > summary { list-style: none; cursor: pointer; user-select: none; }
+.profile-menu > summary::-webkit-details-marker { display: none; }
+.avatar { width: 40px; height: 40px; border: 2px solid #dceaff; box-shadow: 0 2px 8px #1268e826; font-weight: 750; }
+.profile-dropdown { position: absolute; inset-block-start: calc(100% + 12px); inset-inline-end: 0; width: 220px; padding: 9px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 12px 35px #14263d24; z-index: 8; }
+.profile-identity { display: flex; flex-direction: column; padding: 9px 10px 12px; border-block-end: 1px solid var(--line); margin-block-end: 6px; }
+.profile-identity small { color: var(--muted); font-size: 12px; }
+.profile-dropdown a, .profile-dropdown form button { display: block; width: 100%; padding: 9px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); text-align: start; font-size: 14px; }
+.profile-dropdown a:hover, .profile-dropdown form button:hover { background: var(--accent-soft); color: var(--accent-dark); }
+.profile-dropdown form button { color: #b42318; }
+.file-field-label { display: block; font-weight: 600; }
+.file-dropzone { position: relative; display: flex; align-items: center; gap: 13px; min-height: 86px; margin-block-start: 8px; padding: 14px 16px; border: 1.5px dashed #9bbce9; border-radius: 12px; background: linear-gradient(110deg, #f5f9ff, #fff); cursor: pointer; transition: border-color .18s, background .18s, box-shadow .18s; }
+.file-dropzone:hover, .file-dropzone:focus-within { border-color: var(--accent); background: #eff6ff; box-shadow: 0 0 0 3px #1268e814; }
+.file-input { position: absolute; width: 1px !important; height: 1px; opacity: 0; overflow: hidden; clip: rect(0,0,0,0); padding: 0 !important; }
+.file-symbol { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; background: #e1edff; color: var(--accent); font-size: 25px; font-weight: 700; }
+.file-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; line-height: 1.55; }
+.file-copy strong { color: #263d59; font-size: 14px; }
+.file-copy small { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-browse { padding: 6px 13px; border: 1px solid #c5d9f7; border-radius: 8px; background: #fff; color: var(--accent-dark); font-size: 13px; font-weight: 650; }
+.account-card { max-width: 620px; margin-inline: auto; }
+.password-form p { margin-block: 14px; }
+.password-form label { display: block; margin-block-end: 5px; font-weight: 600; }
+.password-form input { margin-block-start: 5px; }
+.password-form .helptext { display: block; margin-block-start: 5px; }
+.password-form ul { color: var(--muted); font-size: 12px; padding-inline-start: 22px; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 20px; }
+.btn.ghost { border-color: #cbd8e8; }
+.auth-logo { width: 300px; }
+@media (max-width: 900px) {
+  :root { --side: 205px; --top: 64px; }
+  .sidebar { display: flex !important; width: var(--side); }
+  main { margin-inline-start: var(--side); padding-inline: 12px; }
+  .topbar { gap: 10px; padding-inline: 12px; }
+  .brand { min-width: 0; }
+  .brand img { width: 145px; height: auto; max-height: 43px; }
+  #search { width: min(28vw, 180px); }
+  .avatar { display: grid; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding: 20px; }
+  .hero img { display: none; }
+  nav { padding-inline: 8px; }
+  nav a.nav-link { gap: 7px; padding-inline: 8px; font-size: 13px; }
+}
+@media (max-width: 520px) {
+  :root { --side: 158px; }
+  .topbar { gap: 7px; }
+  .brand img { width: 105px; height: auto; max-height: 34px; }
+  #search { width: 0; flex: 1; padding-inline: 7px; font-size: 12px; }
+  .lang { display: flex; gap: 0; }
+  .lang button { padding-inline: 4px; font-size: 12px; }
+  .avatar { width: 34px; height: 34px; }
+  main { padding-inline: 9px; }
+  .card { padding: 14px; }
+  nav a.nav-link { font-size: 12px; }
+  nav h6 { font-size: 10px; margin-inline: 6px; }
+  .file-dropzone { gap: 8px; padding: 10px; }
+  .file-symbol { width: 36px; height: 36px; }
+  .file-browse { padding: 5px 8px; font-size: 11px; }
+}
+.file-dropzone.dragging { border-color: var(--accent); background: #e7f1ff; box-shadow: 0 0 0 4px #1268e81a; }

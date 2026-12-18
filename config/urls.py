@@ -20,6 +20,12 @@ urlpatterns = [
     path("register/", register, name="register"),
     path("login/", auth.LoginView.as_view(template_name="auth.html"), name="login"),
     path("logout/", auth.LogoutView.as_view(), name="logout"),
+    path("account/password/", auth.PasswordChangeView.as_view(
+        template_name="password_change.html", success_url="/account/password/done/"
+    ), name="password_change"),
+    path("account/password/done/", auth.PasswordChangeDoneView.as_view(
+        template_name="password_change_done.html"
+    ), name="password_change_done"),
     path("i18n/", include("django.conf.urls.i18n")),
     path("api/", include(api)),
 ]
