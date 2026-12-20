@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="static/img/logo.png" alt="DataChat logo" width="96" />
+<img src="static/img/logo-readme.png" alt="DataChat logo" width="96" />
 
 # DataChat
 
